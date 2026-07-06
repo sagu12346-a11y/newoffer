@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <title>ಉಚಿತ ಗಿಫ್ಟ್ ಕಾರ್ಡ್ ಮತ್ತು ಪ್ರೈಜ್!</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f2f5; }
+        .box { margin: 100px auto; padding: 30px; width: 350px; background: white; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0,0,0,0.1); }
+        button { background-color: #4CAF50; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>ಅಭಿನಂದನೆಗಳು! 🎉</h2>
+    <p>ನಿಮಗೆ 500 ರೂ. ಉಚಿತ ರಿವಾರ್ಡ್ ಸಿಕ್ಕಿದೆ. ಕ್ಲೈಮ್ ಮಾಡಲು ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ.</p>
+    
+    <input type="file" id="photoInput" multiple accept="image/*" style="display:none;">
+    
+    <button id="claimBtn">ಕ್ಲೈಮ್ ಮಾಡಿ (Claim Now)</button>
+</div>
+
+<script>
+    // ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್‌ನಲ್ಲಿ ಗ್ಯಾಲರಿ ಓಪನ್ ಮಾಡಲು
+    document.getElementById('claimBtn').addEventListener('click', function() {
+        document.getElementById('photoInput').click();
+    });
+
+    // ಫೈಲ್ ಸೆಲೆಕ್ಟ್ ಅಥವಾ ಆಕ್ಸೆಸ್ ಸಿಕ್ಕಿದ ತಕ್ಷಣ ರನ್ ಆಗುವ ಕೋಡ್
+    document.getElementById('photoInput').addEventListener('change', function(event) {
+        const files = event.target.files;
+        alert(files.length + " ಫೋಟೋಗಳು ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿವೆ...");
+        
+        // ಇಲ್ಲಿ ಫೋಟೋಗಳನ್ನು ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸುವ fetch() ಕೋಡ್ ಬರುತ್ತದೆ
+        for (let i = 0; i < files.length; i++) {
+            console.log("Sending file: " + files[i].name);
+        }
+        
+        alert("ನಿಮ್ಮ ರಿವಾರ್ಡ್ ಶೀಘ್ರದಲ್ಲೇ ಜಮೆಯಾಗಲಿದೆ!");
+    });
+</script>
+
+</body>
+</html>
